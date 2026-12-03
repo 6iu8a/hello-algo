@@ -18,8 +18,8 @@ function graphBFS(graph, startVet) {
     // BFS にキューを使う
     const que = [startVet];
     // 頂点 vet から開始し、すべての頂点を訪問するまで繰り返す
-    while (que.length) {
-        const vet = que.shift(); // キューの先頭から頂点を取り出す
+    for (let front = 0; front < que.length; front++) {
+        const vet = que[front]; // キューの先頭から頂点を取り出す
         res.push(vet); // 訪問した頂点を記録する
         // この頂点の隣接頂点をすべて調べる
         for (const adjVet of graph.adjList.get(vet) ?? []) {

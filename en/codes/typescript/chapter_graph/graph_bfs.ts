@@ -18,8 +18,8 @@ function graphBFS(graph: GraphAdjList, startVet: Vertex): Vertex[] {
     // Use a queue for BFS
     const que = [startVet];
     // Starting at vertex vet, loop until all reachable vertices have been visited
-    while (que.length) {
-        const vet = que.shift(); // Dequeue the front vertex
+    for (let front = 0; front < que.length; front++) {
+        const vet = que[front]; // Dequeue the front vertex
         res.push(vet); // Record the visited vertex
         // Iterate over all neighbors of this vertex
         for (const adjVet of graph.adjList.get(vet) ?? []) {

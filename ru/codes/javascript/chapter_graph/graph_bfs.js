@@ -18,8 +18,8 @@ function graphBFS(graph, startVet) {
     // Очередь для обхода BFS
     const que = [startVet];
     // Начать с вершины vet и повторять, пока не будут посещены все вершины
-    while (que.length) {
-        const vet = que.shift(); // Извлечь первую вершину из очереди
+    for (let front = 0; front < que.length; front++) {
+        const vet = que[front]; // Извлечь первую вершину из очереди
         res.push(vet); // Записать посещённую вершину
         // Перебрать всех соседей этой вершины
         for (const adjVet of graph.adjList.get(vet) ?? []) {

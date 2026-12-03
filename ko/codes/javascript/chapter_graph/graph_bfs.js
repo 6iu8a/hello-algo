@@ -18,8 +18,8 @@ function graphBFS(graph, startVet) {
     // BFS 구현에 사용하는 큐
     const que = [startVet];
     // 정점 vet에서 시작해 모든 정점을 방문할 때까지 반복
-    while (que.length) {
-        const vet = que.shift(); // 큐의 맨 앞 정점을 꺼냄
+    for (let front = 0; front < que.length; front++) {
+        const vet = que[front]; // 큐의 맨 앞 정점을 꺼냄
         res.push(vet); // 방문한 정점 기록
         // 현재 정점에 인접한 모든 정점 순회
         for (const adjVet of graph.adjList.get(vet) ?? []) {

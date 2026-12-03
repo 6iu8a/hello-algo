@@ -18,8 +18,8 @@ function graphBFS(graph, startVet) {
     // 使用佇列實作 BFS
     const que = [startVet];
     // 從頂點 vet 出發，反覆執行，直到走訪完所有頂點
-    while (que.length) {
-        const vet = que.shift(); // 取出佇列前端的頂點
+    for (let front = 0; front < que.length; front++) {
+        const vet = que[front]; // 取出佇列前端的頂點
         res.push(vet); // 記錄走訪的頂點
         // 走訪此頂點的所有相鄰頂點
         for (const adjVet of graph.adjList.get(vet) ?? []) {
